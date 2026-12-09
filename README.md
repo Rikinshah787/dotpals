@@ -27,6 +27,14 @@ npx dotpals@latest setup
 
 </div>
 
+## New in 0.14: dotpals on your phone
+
+- **Your agents, in your pocket.** Turn on Settings → Remote, scan a QR code, and the dashboard opens on your phone, tablet or foldable, live. Install it like an app.
+- **Told when it matters.** A request finishes, an agent is waiting for you, seems stuck or gave up on failing tests: you pick which, per device. Notifications are encrypted on your computer before they leave it.
+- **Off until you turn it on, and safe when you do.** HTTPS only, a pairing code that works once, and a paired phone can look but not run anything unless you allow it on the computer. Set-up: **[docs/REMOTE.md](docs/REMOTE.md)**.
+
+Thanks to [@JediRhymeTrix](https://github.com/JediRhymeTrix), who built it, and [@ofri-peretz](https://github.com/ofri-peretz) for this release's CLI fix. See [Contributors](#contributors).
+
 ## New in 0.13: the app, and your agent installs it
 
 - **Download, double-click, done.** A Windows setup wizard and a macOS disk image, no Node.js needed. A setup guide connects your agents and tests each one, and the app updates itself from GitHub.
@@ -301,7 +309,7 @@ Or `npm install dotpals`, then `import 'dotpals'`. States, characters, attribute
 
 ## Documentation
 
-The full guide is at **[dotpals.vercel.app/guide](https://dotpals.vercel.app/guide/)**: every feature, Blu, each agent, the CLI, configuration, the bridge's HTTP API, the `<dot-pal>` component, privacy and troubleshooting. Its source is in [`site/guide/`](site/guide).
+The full guide is at **[dotpals.vercel.app/guide](https://dotpals.vercel.app/guide/)**: every feature, Blu, your phone, each agent, the CLI, configuration, the bridge's HTTP API, the `<dot-pal>` component, privacy and troubleshooting. Its source is in [`site/guide/`](site/guide).
 
 ## Roadmap
 
