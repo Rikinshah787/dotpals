@@ -321,6 +321,12 @@ npm run dashboard  # the dashboard
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). To support a new agent, add an adapter next to [`bridge/adapters/codex.js`](bridge/adapters/codex.js).
 
+## Contributors
+
+Thank you to everyone who has made dotpals better.
+
+<a href="https://github.com/Rikinshah787/dotpals/graphs/contributors"><img src="https://contrib.rocks/image?repo=Rikinshah787/dotpals" alt="dotpals contributors"></a>
+
 ## Credits
 
 - Reading test results and double-checking unclear ones builds on [claude-referee](https://github.com/ismaildasci/claude-referee) by Ismail Dasci (MIT): its test-output parsers, redaction rules and "done" question are adapted in `bridge/ui/testout.js`, `bridge/redact.js` and `bridge/checker.js`. See [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
