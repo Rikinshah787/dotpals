@@ -64,6 +64,7 @@
     </div>
 
     <nav class="nav" aria-label="Primary">
+      <a href="#phone">Phone</a>
       <a href="#new">Blu</a>
       <a href="#story">Story</a>
       <a href="#notch">Notch</a>
@@ -77,7 +78,7 @@
     <!-- ================= HERO ================= -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-copy">
-        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Open source · MIT · <a href="#install">New in 0.13: the app, and your AI agent installs it →</a></p>
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Open source · MIT · <a href="#phone">New in 0.14: dotpals on your phone →</a></p>
         <h1 id="hero-title">See what your coding agent <em>actually</em> did.</h1>
         <p class="lede">dotpals is a small floating pal that watches Claude Code, Codex or any coding agent and checks its work: what it changed, what it ran, and whether the tests really passed. When Claude breaks the tests, dotpals sends it back to fix them. And any AI tool can ask dotpals what really happened.</p>
 
@@ -119,11 +120,43 @@
       </div>
     </section>
 
-    <!-- ================= NEW IN 0.12: TALK TO BLU ================= -->
+    <!-- ================= NEW IN 0.14: ON YOUR PHONE ================= -->
+    <section class="section new-sec" id="phone" aria-labelledby="phone-title">
+      <div class="wrap two">
+        <div class="copy">
+          <p class="kicker"><span>New in 0.14</span> dotpals on your phone</p>
+          <h2 id="phone-title">Your agents, <em>in your pocket.</em></h2>
+          <p>Turn on <b>Settings → Remote</b>, scan a QR code, and the dashboard opens on your phone, tablet or foldable, live. Walk away from your desk and still know when an agent is done, or needs you.</p>
+          <ul class="ticks">
+            <li><b>Install it like an app.</b> The live dashboard, your agents’ pals and the story of what each one did, laid out for a phone, a tablet or a fold. It sleeps in the background, so it’s easy on your battery.</li>
+            <li><b>Told when it matters.</b> A request finishes, an agent is waiting for you, seems stuck, or gave up on failing tests: you pick which, per device. Each notification is encrypted on your computer before it leaves.</li>
+            <li><b>Look, don’t touch.</b> A paired phone can look, but not run anything. Let it hand off sessions, rewind a request or start Blu’s coding tasks only if you allow it, on the computer, per device. Sign a device out and it’s cut off at once.</li>
+            <li><b>Off until you turn it on.</b> HTTPS only, through your own tunnel or a private certificate for your network (<code>dotpals remote cert</code>), and a pairing code that works once and expires in five minutes.</li>
+          </ul>
+          <p class="fine"><a href="./guide/features.html#phone">Set it up →</a> · Built by <a href="https://github.com/JediRhymeTrix">@JediRhymeTrix</a>, thank you!</p>
+        </div>
+
+        <div class="new-mock" role="img" aria-label="On your phone: a notification, Claude is done, fix the login redirect, 2 files changed and the tests passed. Below it, the paired device: this phone can look but not control, and Codex is waiting for you.">
+          <div class="nm-ask"><small>Notification · dotpals</small>Claude is done: fix the login redirect</div>
+          <p class="nm-line"><span class="ok" aria-hidden="true">✓</span> Changed 2 files, and the tests passed <small>· 3 min</small></p>
+          <div class="nm-check">
+            <p class="nm-label">Settings → Remote · This phone</p>
+            <ul class="nm-list">
+              <li><span class="ok" aria-hidden="true">✓</span> Paired over HTTPS</li>
+              <li><span class="ok" aria-hidden="true">✓</span> Can look: sessions, story, pals</li>
+              <li><span class="x" aria-hidden="true">✗</span> Can’t control: allow it on the computer</li>
+            </ul>
+          </div>
+          <p class="nm-line"><span class="ok" aria-hidden="true">●</span> Codex is waiting for you <small>· api-server</small></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TALK TO BLU ================= -->
     <section class="section new-sec" id="new" aria-labelledby="new-title">
       <div class="wrap two">
         <div class="copy">
-          <p class="kicker"><span>New in 0.12</span> Talk to Blu</p>
+          <p class="kicker"><span>Blu</span> Talk to Blu</p>
           <h2 id="new-title">Ask about your screen. <em>Blu answers, and draws.</em></h2>
           <p>Press <b>Ctrl+Shift+Space</b> and talk. Blu looks at your screen when you ask about it, answers out loud, draws on it as it explains, does things on your computer and works in your apps, with the AI you already have.</p>
           <ul class="ticks">
