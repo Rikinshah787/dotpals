@@ -27,6 +27,22 @@ npx dotpals@latest setup
 
 </div>
 
+## Why
+
+Coding agents do a lot in a single request: they read dozens of files, edit a handful, run tests, retry and search. The chat scrolls by and the diff is spread across files. dotpals keeps a live, plain-language record next to your editor, so you can always answer:
+
+- **What did it change?** Every file edited, created or deleted, with the diff one click away.
+- **What did it run, and did it work?** Every command with its output, and **fixed on try 2** or **still failing after 3 tries**.
+- **Did it fix what it broke?** Claude Code is sent back when its tests fail, and a test changed just to make it pass is caught.
+- **Is the code as it is now tested?** "Changed 2 files after the tests passed: not tested since" is impossible to miss.
+- **What did I get done today?** A running tally, copied as Markdown for a standup or PR in one click.
+
+<div align="center">
+<img src="docs/demo.gif" width="760" alt="The dotpals notch catches a faked pass: Claude Code's change breaks a test, it edits the test to expect the wrong answer, dotpals sees the test was changed and sends it back, and Claude puts the test back and fixes the code">
+
+<sub>🔊 <a href="https://github.com/Rikinshah787/dotpals/releases/download/v0.9.0/dotpals-launch-1080p.mp4">Watch the launch video with sound (47 s, 1080p)</a> · <a href="https://github.com/Rikinshah787/dotpals/releases/download/v0.9.0/dotpals-launch-square.mp4">square cut</a></sub>
+</div>
+
 ## New in 0.14: dotpals on your phone
 
 - **Your agents, in your pocket.** Turn on Settings → Remote, scan a QR code, and the dashboard opens on your phone, tablet or foldable, live. Install it like an app.
@@ -53,22 +69,6 @@ Press **Ctrl+Shift+Space** and talk. Blu is the pal in your notch:
 - **It runs on the AI you already have.** Claude Code or Codex on your subscription, an API key, or Ollama. Hearing and Blu's voice run on your computer.
 
 More in [Talk to Blu](#talk-to-blu). 0.11 brought the report card, replay and rewind, the morning brief and "It's stuck"; all of it is in the [changelog](CHANGELOG.md).
-
-## Why
-
-Coding agents do a lot in a single request: they read dozens of files, edit a handful, run tests, retry and search. The chat scrolls by and the diff is spread across files. dotpals keeps a live, plain-language record next to your editor, so you can always answer:
-
-- **What did it change?** Every file edited, created or deleted, with the diff one click away.
-- **What did it run, and did it work?** Every command with its output, and **fixed on try 2** or **still failing after 3 tries**.
-- **Did it fix what it broke?** Claude Code is sent back when its tests fail, and a test changed just to make it pass is caught.
-- **Is the code as it is now tested?** "Changed 2 files after the tests passed: not tested since" is impossible to miss.
-- **What did I get done today?** A running tally, copied as Markdown for a standup or PR in one click.
-
-<div align="center">
-<img src="docs/demo.gif" width="760" alt="The dotpals notch catches a faked pass: Claude Code's change breaks a test, it edits the test to expect the wrong answer, dotpals sees the test was changed and sends it back, and Claude puts the test back and fixes the code">
-
-<sub>🔊 <a href="https://github.com/Rikinshah787/dotpals/releases/download/v0.9.0/dotpals-launch-1080p.mp4">Watch the launch video with sound (47 s, 1080p)</a> · <a href="https://github.com/Rikinshah787/dotpals/releases/download/v0.9.0/dotpals-launch-square.mp4">square cut</a></sub>
-</div>
 
 ## Features
 
