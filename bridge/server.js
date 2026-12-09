@@ -259,7 +259,7 @@ export function startBridge({ port = Number(process.env.DOTPALS_PORT || process.
   function send(event, data) {
     const line = `${event ? `event: ${event}\n` : ''}data: ${JSON.stringify(data)}\n\n`;
     for (const res of clients) res.write(line);
-    for (const listen of listeners) listen(event, data);
+    for (const listen of listeners) { try { listen(event, data); } catch (err) { print(`remote: ${err.message}`); } } // the remote client can't break the local feed
   }
 
   // -- session lifecycle ------------------------------------------------------------
@@ -1613,6 +1613,7 @@ export function startBridge({ port = Number(process.env.DOTPALS_PORT || process.
   async function api(req, res, path) {
     // Pairing and the paired devices: only from this computer (the remote client can't reach these).
     if (path === '/api/remote' || path.startsWith('/api/remote/')) {
+      if (remoteRequests.has(req)) return json(res, 403, { error: 'forbidden' }); // even if the device allow-list ever lets one through
       if (req.method !== 'POST' && !(req.method === 'GET' && path === '/api/remote')) return json(res, 405, { error: 'method not allowed' });
       if (req.method !== 'GET' && (req.method !== 'POST' || req.headers['x-dotpals'] !== '1')) return json(res, 403, { error: 'forbidden' });
       return remoteServer.controlApi(req, res, path, { json, readBody });
