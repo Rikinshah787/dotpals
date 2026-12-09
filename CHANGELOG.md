@@ -7,11 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-08
+
+dotpals on your phone: pair it with a QR code, install it like an app, and get notified when an agent finishes or needs you.
+
 ### Added
 
-- Opt-in HTTPS remote dashboard with QR pairing, device revocation and scoped permissions.
-- Installable dashboard with explicit updates, background stream suspension, fold layouts, live pals and Story.
-- Encrypted, opt-in notifications with receipt diagnostics and expression-matched agent avatars. Fork 0.15.0 was tested by its author on a Samsung Galaxy Z Fold8 Ultra, including notifications.
+- Opt-in HTTPS remote dashboard with QR pairing, device revocation and scoped permissions (#62, @JediRhymeTrix). Off until you turn it on in Settings → Remote; see [docs/REMOTE.md](docs/REMOTE.md).
+- Installable dashboard with explicit updates, background stream suspension, fold layouts, live pals and Story (#63, @JediRhymeTrix).
+- Encrypted, opt-in notifications with receipt diagnostics and expression-matched agent avatars (#64, @JediRhymeTrix). Fork 0.15.0 was tested by its author on a Samsung Galaxy Z Fold8 Ultra, including notifications.
+- **Contributors** in the README.
+
+### Fixed
+
+- **`dotpals dashboard` no longer crashes without a browser opener** (#67, @ofri-peretz). On a headless Linux box, a container or WSL with no `xdg-open`, it printed a stack trace; it now prints the dashboard's address to open yourself.
+- **The remote client, hardened from review**: a stalled TLS handshake times out after 10 s, the pairing admin routes refuse remote requests outright, an error in the remote client can't break the local activity feed, and the private CA's folder is created private (0700).
+
+### Changed
+
+- Electron 45.5.0 (#66) and actions/setup-node 7.1.0 in CI (#43).
 
 ## [0.13.0] - 2026-11-15
 
@@ -444,7 +458,8 @@ The first public release.
 
 The first internal version: the `<dot-pal>` web component, and a Claude Code bridge that turns hook events into pal states.
 
-[Unreleased]: https://github.com/rikinshah787/dotpals/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/rikinshah787/dotpals/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/rikinshah787/dotpals/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/rikinshah787/dotpals/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/rikinshah787/dotpals/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/rikinshah787/dotpals/compare/v0.10.0...v0.11.0

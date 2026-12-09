@@ -99,7 +99,7 @@ const lock = (path) => { if (platform() !== 'win32') { try { chmodSync(path, 0o6
 export function ensureCerts({ dir, openssl = findOpenssl(), ips = privateAddresses(), name = hostname(), run = spawnSync, now = Date.now } = {}) {
   if (!openssl) throw new Error('openssl wasn’t found. Install Git for Windows (it includes one) or OpenSSL, then run this again.');
   if (!ips.length) throw new Error('No private network address found (192.168.x.x, 10.x.x.x, 172.16-31.x.x). Are you connected to your Wi-Fi or Ethernet?');
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(dir, { recursive: true, mode: 0o700 }); // the CA key is written here: private from the start
   const p = (f) => join(dir, f);
   const created = { ca: false, cert: false };
 

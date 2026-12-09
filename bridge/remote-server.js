@@ -369,7 +369,7 @@ export function createRemoteServer({ config, file, certHome, root, version, api,
     let options = {};
     try {
       const tls = loadTls(cfg);
-      if (tls) { options = tls; make = createHttps; }
+      if (tls) { options = { ...tls, handshakeTimeout: 10_000 }; make = createHttps; } // a stalled handshake can't hold one of the 64 connections for 2 minutes
     } catch (err) { lastError = cfg.tlsAuto ? err.message : `Couldn’t read the certificate: ${err.code ?? err.message}`; return; }
     let s;
     try {
