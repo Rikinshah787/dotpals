@@ -70,7 +70,10 @@ async function bridgeUp() {
 
 function openUrl(url) {
   const [cmd, args] = platform() === 'win32' ? ['cmd', ['/c', 'start', '', url]] : platform() === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
-  spawn(cmd, args, { detached: true, stdio: 'ignore' }).unref();
+  const child = spawn(cmd, args, { detached: true, stdio: 'ignore' });
+  // No opener on PATH (a headless box, a container, WSL) fails asynchronously: say where to go instead of crashing.
+  child.on('error', () => console.log(`  Open ${url} in your browser`));
+  child.unref();
 }
 
 /** Start the desktop pal from the installed copy (or this one). What it prints goes to desktop.log. */
