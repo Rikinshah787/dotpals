@@ -307,6 +307,8 @@ The pal is a dependency-free Web Component, `<dot-pal>`, for chat UIs, IDE panel
 
 Or `npm install dotpals`, then `import 'dotpals'`. States, characters, attributes, events, styling and your own characters: **[the component guide](https://dotpals.vercel.app/guide/component.html)**.
 
+In a trusted app, pass a Hexagon SDK stream to `connectAgent(pal, client.streamExternalRun(runId, lastSeenId))`. Use the last event ID you saved to skip earlier reviews. A patch awaiting review sets the pal to `waiting`. Finishing one tool doesn't mark the whole run as done. For a browser, keep the client on the server and forward just `{ id, type }` through your existing stream.
+
 ## Documentation
 
 The full guide is at **[dotpals.vercel.app/guide](https://dotpals.vercel.app/guide/)**: every feature, Blu, your phone, each agent, the CLI, configuration, the bridge's HTTP API, the `<dot-pal>` component, privacy and troubleshooting. Its source is in [`site/guide/`](site/guide).

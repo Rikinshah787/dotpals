@@ -8,6 +8,7 @@
 //   - Anthropic Messages API stream events
 //   - Claude Agent SDK messages
 //   - OpenAI Responses API stream events
+//   - Hexagon external run events
 //   - generic `{ type: 'tool_call' | 'permission_request' | … }` events
 // Anything it doesn't recognise is ignored (returns null).
 
@@ -30,6 +31,19 @@ export function toAgentState(e) {
   if (typeof e.hook_event_name === 'string') return fromClaudeCodeHook(e);
 
   const type = e.type ?? e.event ?? '';
+
+  // -- Hexagon external runs. A finished tool or runner can still be followed
+  // by another action. Only the run itself can signal success.
+  if (typeof e.id === 'string' && /^\d+$/.test(e.id)) {
+    switch (type) {
+      case 'run.started': case 'agent.tool_result': case 'runner.succeeded': return pick('thinking');
+      case 'agent.tool_call': case 'runner.queued': case 'runner.running': return pick('working');
+      case 'runner.review': return pick('waiting');
+      case 'run.completed': return pick('done');
+      case 'run.failed': return pick('error');
+      case 'run.cancelled': return pick('idle');
+    }
+  }
 
   // -- Anthropic Messages API streaming --------------------------------------
   switch (type) {
